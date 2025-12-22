@@ -1,0 +1,31 @@
+<h2>Dynamic Section</h2>
+<button type="button" (click)="addSections()">Add</button>
+
+@for (section of sections; track section.id; let sectionIndex = $index) {
+  <h3>Section {{ sectionIndex + 1 }}</h3>
+
+  <button type="button" (click)="add(sectionIndex)">+ input</button>
+  <button type="button" (click)="removeSections(sectionIndex)">- Delete section</button>
+
+  @for (item of section.items; track item; let itemIndex = $index) {
+    <div>
+      <label>
+        <b>{{ $index + 1 }}</b>
+        <input
+          type="number"
+          #elem
+          [value]="item.value"
+          (change)="updateValue(sectionIndex, itemIndex, elem.valueAsNumber)"
+        />
+      </label>
+      <button
+        type="button"
+        [disabled]="section.items.length === 1"
+        (click)="remove(sectionIndex, itemIndex)"
+      >
+        X
+      </button>
+    </div>
+  }
+  <output>{{ getResult(section.items) }}</output>
+}
